@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Emotion Input</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        h1 {
+            color: #333;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        select, button {
+            margin: 10px;
+            padding: 10px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #004494;
+        }
+    </style>
+</head>
+<body>
+    <h1>Manual Emotion Input</h1>
+    <form action="/process_input" method="POST">
+        <input type="hidden" name="camera_emotion" value="{{ camera_emotion }}">
+        <label for="manual_emotion">Select your emotion:</label>
+        <select name="manual_emotion" id="manual_emotion">
+            <option value="">None</option>
+            <option value="angry">Angry</option>
+            <option value="disgust">Disgust</option>
+            <option value="fear">Fear</option>
+            <option value="happy">Happy</option>
+            <option value="sad">Sad</option>
+            <option value="neutral">Neutral</option>
+            <option value="surprise">Surprise</option>
+        </select>
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
